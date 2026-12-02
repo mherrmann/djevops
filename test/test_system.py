@@ -187,6 +187,9 @@ class OnlineTest(SystemTest):
         response = requests.get(f'http://{self.server_ip}')
         self.assertEqual(response.status_code, 200)
         self.assertIn('The install worked', response.text)
+        # Without server_tokens off, this would include the version, eg.
+        # "nginx/1.26.3".
+        self.assertEqual('nginx', response.headers['Server'])
 
     def test_ssl(self):
         self.add_to_settings([

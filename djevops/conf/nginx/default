@@ -1,3 +1,8 @@
+# Don't reveal nginx's exact version in the Server header and on error
+# pages. It would let attackers look up known vulnerabilities for it. This
+# file is included at the http level, so this applies to all sites.
+server_tokens off;
+
 server {
     # Block requests with invalid HTTP_HOST header, eg. bots querying us by IP.
     # This in particular fixes Django's error emails "Invalid HTTP_HOST header".
